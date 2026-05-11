@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>🏆 M2ARearn | Robux Kazan & Mesajlaşma</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Poppins', system-ui, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0a0f1e, #0f172f, #0b1120);
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://images.unsplash.com/photo-1614294149010-950b698f72c0?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.15;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .container {
+            position: relative;
+            z-index: 10;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(8px);
+            padding: 25px 20px;
+            border-radius: 2rem;
+            width: 600px;
+            max-width: 100%;
+            text-align: center;
+            box-shadow: 0 20px 35px rgba(0,0,0,0.7), 0 0 0 1px rgba(245, 158, 11, 0.3);
+            border: 1px solid rgba(255,215,0,0.3);
+        }
+
+        /* INTRO EKRANI */
+        .intro-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #000000, #0a0f1e);
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            animation: fadeOut 3s ease forwards;
+            pointer-events: none;
+        }
+        
+        @keyframes fadeOut {
+            0% { opacity: 1; visibility: visible; }
+            70% { opacity: 1; }
+            100% { opacity: 0; visibility: hidden; }
+        }
+        
+        .intro-logo {
+            font-size: 80px;
+            font-weight: 900;
+            background: linear-gradient(135deg, #FFD966, #FFA500, #e74c3c);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: pulse 1.5s ease infinite;
+            margin-bottom: 20px;
+        }
+        
+        .intro-text {
+            font-size: 28px;
+            color: gold;
+            letter-spacing: 4px;
+            margin-bottom: 15px;
+        }
+        
+        .intro-maker {
+            font-size: 18px;
+            color: #f39c12;
+            border-top: 2px solid #f39c12;
+            padding-top: 15px;
+            margin-top: 10px;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); text-shadow: 0 0 10px gold; }
+            50% { transform: scale(1.05); text-shadow: 0 0 30px #ff6600; }
+            100% { transform: scale(1); text-shadow: 0 0 10px gold; }
+        }
+
+        h2, h3 {
+            background: linear-gradient(135deg, #FFD966, #FFA500);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-weight: bold;
+        }
+
+        input, button, textarea, select {
+            padding: 10px 12px;
+            margin: 6px 0;
+            width: 95%;
+            border: none;
+            border-radius: 40px;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+
+        input, textarea, select {
+            background: #1e2a3a;
+            color: white;
+            border: 1px solid #f39c12;
+        }
+
+        textarea { border-radius: 20px; resize: vertical; }
+
+        button {
+            background: linear-gradient(95deg, #f39c12, #e67e22);
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+        button:active { transform: scale(0.97); }
+
+        .robux-btn { 
+            background: linear-gradient(95deg, #e74c3c, #c0392b); 
+            font-size: 1rem;
+            animation: pulseRed 1.2s infinite;
+        }
+        @keyframes pulseRed {
+            0% { box-shadow: 0 0 0 0 rgba(231, 76, 60, 0.7); }
+            70% { box-shadow: 0 0 0 8px rgba(231, 76, 60, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(231, 76, 60, 0); }
+        }
+
+        .coin {
+            font-size: 28px;
+            background: radial-gradient(circle at 30% 10%, gold, #b8860b);
+            color: #1f1a0a;
+            display: inline-block;
+            padding: 8px 24px;
+            border-radius: 60px;
+            margin: 12px 0;
+            font-weight: 800;
+            box-shadow: 0 5px 0 #7d5d00;
+        }
+
+        .user-list, .game-area, .mesajlasma-alani, .admin-mesajlar, .ayarlar-panel, .sifre-sifirlama-panel, .kod-panel {
+            background: #0f212e;
+            border-radius: 24px;
+            padding: 12px;
+            margin-top: 12px;
+        }
+        .admin-only { border: 2px solid #f7b32b; }
+        .hidden { display: none; }
+
+        .character {
+            font-size: 70px;
+            display: inline-block;
+            cursor: pointer;
+            transition: transform 0.1s;
+        }
+        .jump { transform: translateY(-70px); }
+        .rainbow-text {
+            animation: rainbow 1.2s infinite linear;
+            font-weight: bold;
+        }
+        @keyframes rainbow {
+            0% { color: #ff7675; }
+            25% { color: #fdcb6e; }
+            50% { color: #6c5ce7; }
+            75% { color: #00b894; }
+            100% { color: #e84393; }
+        }
+
+        .profile-pic-selector span {
+            font-size: 42px;
+            cursor: pointer;
+            display: inline-block;
+            margin: 5px;
+            background: #2d3e50;
+            padding: 8px;
+            border-radius: 30px;
+            transition: 0.1s;
+        }
+        .profile-pic-selector span:hover { transform: scale(1.1); background: #f39c12; }
+        
+        .modal-mesaj {
+            background: #0f172fe6;
+            backdrop-filter: blur(12px);
+            border-radius: 28px;
+            padding: 20px;
+            text-align: left;
+            border: 1px solid gold;
+            margin-top: 15px;
+        }
+        .liderlik-item { display: flex; justify-content: space-between; margin-bottom: 8px; background: #1e2f3c; border-radius: 18px; padding: 8px 15px; }
+        .user-item { background: #0f2c2f; margin: 6px; padding: 8px; border-radius: 40px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; }
+        .mesaj-item {
+            background: #1e2a3a;
+            margin: 6px;
+            padding: 8px 12px;
+            border-radius: 18px;
+            font-size: 13px;
+            text-align: left;
+            border-left: 3px solid #f39c12;
+        }
+        .istek-item {
+            background: #2c3e50;
+            margin: 6px;
+            padding: 8px;
+            border-radius: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        hr { border-color: #f39c12; margin: 15px 0; }
+        
+        .maker-tag {
+            position: fixed;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(4px);
+            padding: 4px 15px;
+            border-radius: 50px;
+            font-size: 12px;
+            color: #f39c12;
+            z-index: 999;
+            font-weight: bold;
+            pointer-events: none;
+            white-space: nowrap;
+        }
+        
+        .gorev-card {
+            background: #1e2a3a;
+            border-radius: 20px;
+            padding: 12px;
+            margin: 10px 0;
+            text-align: left;
+            border-left: 4px solid #2ecc71;
+        }
+        .robux-extra {
+            background: #2c3e50;
+            border-radius: 15px;
+            padding: 10px;
+            margin-top: 12px;
+            text-align: center;
+            font-weight: bold;
+            color: #f39c12;
+        }
+        
+        .profile-star {
+            font-size: 48px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .profile-star:hover { transform: scale(1.1); text-shadow: 0 0 10px gold; }
+        
+        .settings-icon {
+            cursor: pointer;
+            font-size: 28px;
+            background: #2c3e50;
+            border-radius: 50%;
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.2s;
+        }
+        .settings-icon:hover { transform: rotate(30deg); background: #f39c12; }
+        .flex-between { display: flex; justify-content: space-between; align-items: center; }
+        
+        .forgot-link {
+            background: none;
+            border: none;
+            color: #f39c12;
+            font-size: 12px;
+            text-decoration: underline;
+            cursor: pointer;
+            box-shadow: none;
+            margin: 0;
+            padding: 5px;
+            width: auto;
+        }
+        .forgot-link:hover { color: #e67e22; transform: none; background: none; }
+        
+        /* KOD BUTONU - KÜÇÜK */
+        .code-btn {
+            background: linear-gradient(95deg, #2c3e50, #1a252f);
+            color: #f39c12;
+            font-size: 12px;
+            padding: 5px 12px;
+            width: auto;
+            margin: 0;
+            border-radius: 50px;
+        }
+        .code-btn:hover { background: #f39c12; color: #1a252f; transform: scale(1.02); }
+        
+        .channel-link {
+            color: #f39c12;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+        .channel-link:hover {
+            color: #e67e22;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+<!-- INTRO EKRANI -->
+<div class="intro-screen" id="introScreen">
+    <div class="intro-logo">🎮 M²A·EARN 🎮</div>
+    <div class="intro-text">HOŞ GELDİN</div>
+    <div class="intro-maker">🎬 Yapımcı: M2A_YTB 🎬</div>
+</div>
+
+<div class="maker-tag">🎬 Yapımcı: M2A_YTB 🎬</div>
+
+<!-- ================= GİRİŞ PANELİ ================= -->
+<div class="container" id="loginPanel">
+    <h2>🏆 M²A·EARN 🏆</h2>
+    <p style="margin-bottom: 12px;">💰 <strong style="color:gold;">Robux Kazan</strong> | ⭐ Hemen Katıl ⭐</p>
+    <input type="text" id="loginUsername" placeholder="👤 Kullanıcı Adı">
+    <input type="password" id="loginPassword" placeholder="🔒 Şifre">
+    <button onclick="girisYap()">✨ Giriş Yap</button>
+    <button onclick="kayitOl()" style="background: #2ecc71;">📝 Yeni Hesap (+15 Coin)</button>
+    <div>
+        <button class="forgot-link" onclick="sifreSifirlamaPanelGoster()">🔑 Şifremi Unuttum?</button>
+    </div>
+    <div id="loginMsg" style="color:#ffaa88; font-size:13px;"></div>
+</div>
+
+<!-- ŞİFRE SIFIRLAMA PANELİ -->
+<div id="sifreSifirlamaPanel" class="container hidden" style="max-width:450px;">
+    <h3>🔐 Şifre Sıfırlama</h3>
+    <p style="font-size:13px; margin-bottom:10px;">Kullanıcı adınızı ve kayıtlı e-posta adresinizi girin.</p>
+    <input type="text" id="resetUsername" placeholder="Kullanıcı Adı">
+    <input type="email" id="resetEmail" placeholder="E-posta Adresiniz">
+    <button onclick="sifreSifirlamaKontrol()">Devam Et</button>
+    <button onclick="sifreSifirlamaPanelKapat()" style="background:#e74c3c;">Geri Dön</button>
+    <div id="resetMsg" style="color:#f1c40f; font-size:12px; margin-top:10px;"></div>
+</div>
+
+<!-- YENİ ŞİFRE PANELİ -->
+<div id="yeniSifrePanel" class="container hidden" style="max-width:450px;">
+    <h3>🔄 Yeni Şifre Belirle</h3>
+    <p id="resetUserDisplay" style="color:gold; font-weight:bold;"></p>
+    <input type="password" id="newPassword1" placeholder="Yeni Şifre">
+    <input type="password" id="newPassword2" placeholder="Yeni Şifre (Tekrar)">
+    <button onclick="sifreYenile()">Şifreyi Güncelle</button>
+    <button onclick="yeniSifrePanelKapat()" style="background:#e74c3c;">Geri Dön</button>
+    <div id="newPwMsg" style="color:#f1c40f; font-size:12px; margin-top:10px;"></div>
+</div>
+
+<!-- ================= NORMAL KULLANICI PANELİ ================= -->
+<div class="container hidden" id="userPanel">
+    <div class="flex-between">
+        <div class="settings-icon" onclick="ayarlarPanelGoster()">⚙️</div>
+        <h2 id="displayUser" style="font-size: 1.4rem;">M2A_User</h2>
+        <div style="display: flex; gap: 8px; align-items: center;">
+            <button class="code-btn" onclick="kodPanelGoster()">📋 Kodlar</button>
+            <div id="profilResmi" class="profile-star" onclick="profilPanelAc()">⭐</div>
+        </div>
+    </div>
+    <div class="coin">🪙 M2A Coin: <span id="coinAmount">0</span></div>
+
+    <!-- KOD PANELİ - Kodlar gözükmüyor, sadece kanal linki var -->
+    <div id="kodPanel" class="hidden kod-panel">
+        <h3>📋 Kodlar</h3>
+        <p style="font-size:13px; margin-bottom:10px;">
+            🔑 Kodları almak için YouTube kanalımızı ziyaret edin:<br>
+            <a href="https://www.youtube.com/@M2A_Roeran" target="_blank" class="channel-link">👉 www.youtube.com/@M2A_Roeran 👈</a>
+        </p>
+        <div style="background:#1e2a3a; border-radius:20px; padding:10px; margin:10px 0;">
+            <p style="color:gold;">✨ Kod girin, 15 Coin kazanın! ✨</p>
+            <input type="text" id="kodGirisi" placeholder="Kodu buraya yazın" style="width:100%;">
+            <button onclick="koduKullan()">🎁 Kodu Kullan</button>
+        </div>
+        <div id="kodMsg" style="color:#f1c40f; font-size:12px;"></div>
+        <button onclick="kodPanelKapat()" style="background:#e74c3c; margin-top:5px;">Kapat</button>
+    </div>
+
+    <button class="robux-btn" onclick="robuxKazanGorevGoster()" style="margin-top: 6px;">💰 Robux Kazanma</button>
+    
+    <!-- ROBUX ŞARTLARI MODALI -->
+    <div id="robuxModal" class="hidden modal-mesaj">
+        <h4>🎬 ROBUX KAZANMA ŞARTLARI</h4>
+        <p>🔹 Kaliteli edit & M2ARearn sitesi tanıtımı şart!</p>
+        <p>📊 <strong>Ödüller:</strong><br>
+        500 Görüntüleme → <span style="color:gold;">85 Robux +250 Coin</span><br>
+        1000 Görüntüleme → <span style="color:gold;">100 Robux +250 Coin</span></p>
+        <p>📝 <strong>Açıklamaya yazmanız gerekenler:</strong><br>
+        ➤ Roblox Kullanıcı Adınız<br>
+        ➤ Site Adı: M2ARearn<br>
+        ➤ <span style="color:#f39c12; font-weight:bold;">M2A_YTB'ye mesaj olarak Roblox adınızı ve site adını yazmanız şart!</span></p>
+        <div class="robux-extra">
+            ⭐ 150 Coin İle 75 Robux Kazanırsınız! ⭐
+        </div>
+        <p>✅ Admin onayıyla ödülünüz hesabınıza eklenir.</p>
+        <button class="kapat-modal" onclick="robuxModalKapat()" style="background:#2c3e50;">Kapat</button>
+    </div>
+
+    <!-- AYARLAR PANELİ -->
+    <div id="ayarlarPanel" class="hidden ayarlar-panel">
+        <h3>⚙️ Hesap Ayarları</h3>
+        <div style="margin: 10px 0;">
+            <label>📧 E-posta Adresi</label>
+            <input type="email" id="emailInput" placeholder="E-posta ekle / güncelle">
+            <button onclick="emailGuncelle()">💾 E-postayı Kaydet</button>
+        </div>
+        <hr style="margin: 10px 0;">
+        <div style="margin: 10px 0;">
+            <label>🔒 Şifre Değiştir</label>
+            <input type="password" id="oldPassword" placeholder="Eski Şifre">
+            <input type="password" id="newPassword" placeholder="Yeni Şifre">
+            <input type="password" id="confirmPassword" placeholder="Yeni Şifre (Tekrar)">
+            <button onclick="sifreDegistir()">🔄 Şifreyi Güncelle</button>
+        </div>
+        <div id="ayarMsg" style="color:#f1c40f; font-size:12px; margin-top:8px;"></div>
+        <button onclick="ayarlarPanelKapat()" style="background:#e74c3c; margin-top:10px;">Kapat</button>
+    </div>
+
+    <div style="margin-top: 8px;">
+        <button onclick="gorevPanelGoster()" style="background:#2ecc71;">📋 Görevler</button>
+        <button onclick="coinKazanOyunuGoster()" style="background:#1abc9c;">⭐ Zıpla Coin Kazan</button>
+        <button onclick="liderlikGoster()" style="background:#e84393;">🏆 Liderlik</button>
+    </div>
+    
+    <!-- Görevler Paneli -->
+    <div id="gorevPanel" class="hidden" style="margin-top: 15px;">
+        <div class="game-area">
+            <h3>📋 Günlük Görevler</h3>
+            <div class="gorev-card" id="gorev1">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <div><span style="font-size:20px;">🤝</span> <strong>1. Görev:</strong> 1 Kişinin Seni Arkadaş Eklemesi</div>
+                    <div><span style="color:gold;">🎁 25 Coin</span></div>
+                </div>
+                <button id="gorev1Btn" onclick="gorevOdulAl(1)" style="width:auto; padding:5px 15px; margin-top:8px;">Ödülü Al</button>
+                <div id="gorev1Durum" style="font-size:12px; color:#aaa;"></div>
+            </div>
+            <button onclick="gorevPanelKapat()" style="background:#e74c3c; margin-top:10px;">Kapat</button>
+        </div>
+    </div>
+
+    <!-- Zıplama Oyunu -->
+    <div id="oyunAlani" class="hidden" style="margin-top: 15px;">
+        <div class="game-area">
+            <h3>⭐ ZIPLAMA</h3>
+            <div class="character" id="karakter" onclick="zipla()">⭐</div>
+            <div style="font-size: 1.5rem;">Zıplama: <span id="ziplamaSayisi">0</span></div>
+            <div id="doubleModeInfo" class="hidden" style="background:#f39c12; border-radius: 40px;">⚡ ÇİFT ZIPLAMA AKTİF ⚡</div>
+            <button onclick="odulAl()">🎁 Ödülümü Al</button>
+            <button onclick="oyunuKapat()" style="background:#e74c3c;">❌ Kapat</button>
+            <div id="oyunMesaji" style="color:#f1c40f;"></div>
+        </div>
+    </div>
+
+    <!-- MESAJLAŞMA & İSTEK -->
+    <div style="margin-top: 15px;">
+        <button onclick="mesajPanelGoster()" style="background:#9b59b6;">💬 Mesajlar & Arkadaşlık</button>
+    </div>
+    <div id="mesajPanel" class="hidden mesajlasma-alani">
+        <h3>📬 Mesajlaşma / İstekler</h3>
+        <input type="text" id="hedefKullanici" placeholder="Kullanıcı adı">
+        <button onclick="arkadaslikIste()">➕ İstek Gönder</button>
+        <textarea id="mesajIcerik" rows="2" placeholder="Mesajınız..."></textarea>
+        <button onclick="mesajGonder()">✉️ Mesaj Gönder</button>
+        <hr>
+        <h4>📨 Gelen İstekler</h4>
+        <div id="istekListesi"></div>
+        <h4>💬 Son Mesajlar</h4>
+        <div id="mesajListesi" style="max-height: 200px; overflow-y: auto;"></div>
+        <button onclick="mesajPanelKapat()">Kapat</button>
+    </div>
+
+    <!-- Liderlik -->
+    <div id="liderlikAlani" class="hidden" style="margin-top: 15px; background:#0b1a22; border-radius: 24px; padding: 12px;">
+        <h3>🏅 Coin Liderlik</h3>
+        <div id="liderlikListesi"></div>
+        <button onclick="liderlikKapat()">Kapat</button>
+    </div>
+
+    <!-- Profil Resmi Paneli -->
+    <div id="profilPanel" class="hidden" style="margin-top: 15px; background:#0f212e; border-radius: 24px; padding: 12px;">
+        <h3>🖼️ Profil Resmi (75 Coin) ⭐</h3>
+        <div class="profile-pic-selector">
+            <span onclick="profilResmiAl('⭐')">⭐</span>
+            <span onclick="profilResmiAl('🌟')">🌟</span>
+            <span onclick="profilResmiAl('✨')">✨</span>
+            <span onclick="profilResmiAl('💫')">💫</span>
+            <span onclick="profilResmiAl('🪄')">🪄</span>
+            <span onclick="profilResmiAl('👑')">👑</span>
+            <span onclick="profilResmiAl('🎮')">🎮</span>
+            <span onclick="profilResmiAl('⚡')">⚡</span>
+        </div>
+        <button onclick="profilPanelKapat()">Kapat</button>
+        <div id="profilMsg"></div>
+    </div>
+    
+    <hr>
+    <h3>✨ Mağaza ✨</h3>
+    <div style="background:#1e2a3a; border-radius: 18px; margin: 6px; padding: 8px;">
+        <span>🌈 Gökkuşağı Nick (45 Coin)</span>
+        <button onclick="gökkuşagiAl()">Satın Al</button>
+    </div>
+    <div id="shopMsg"></div>
+    <button onclick="cikisYap()" style="background:#c0392b; margin-top: 15px;">🚪 Çıkış Yap</button>
+</div>
+
+<!-- ================= ADMIN PANELİ ================= -->
+<div class="container hidden admin-only" id="adminPanel">
+    <h2>👑 M2ARearn Admin Panel 👑</h2>
+    <div class="coin">👑 Coin: <span id="adminCoin">0</span></div>
+    
+    <div class="admin-mesajlar">
+        <h3>📥 M2A_YTB'ye Gelen Mesajlar</h3>
+        <div id="adminGelenMesajlar" style="max-height: 200px; overflow-y: auto; background:#0a1420; border-radius: 20px; padding: 8px;"></div>
+        <button onclick="adminMesajlariYenile()">🔄 Yenile</button>
+    </div>
+    <hr>
+    
+    <h3>🎥 Video Yarışması Onayı</h3>
+    <p style="font-size:12px;">Kullanıcı M2A_YTB'ye mesaj attıysa ve şartları sağladıysa ödüllendir.</p>
+    <select id="videoWinnerSelect"></select>
+    <button onclick="odulVerVideoYarisma(500)">🏆 500 Görüntü (85 Robux +250 Coin)</button>
+    <button onclick="odulVerVideoYarisma(1000)">🏆 1000 Görüntü (100 Robux +250 Coin)</button>
+    <div id="videoMsg"></div>
+    <hr>
+    <h3>📋 Kullanıcılar & Ban</h3>
+    <div id="userList" class="user-list"></div>
+    <h3>💰 Coin Ekle/Çıkar</h3>
+    <input type="text" id="targetUser" placeholder="Kullanıcı adı">
+    <input type="number" id="coinAmountInput" placeholder="Miktar">
+    <button onclick="adminCoinEkle()">İşlem Yap</button>
+    <div id="adminMsg"></div>
+    <button onclick="cikisYap()" style="background:#c0392b; margin-top:15px;">Çıkış</button>
+</div>
+
+<script>
+    let users = {
+        "M2A_YTB": { password: "m2a_youtube", coin: 999, isAdmin: true, banned: false, rainbow: false, profilePic: "👑", videoMission: false, blockedUsers: [], arkadaslikIstekleri: [], mesajlar: [], gorevler: { gorev1: false }, email: "admin@m2a.com", arkadaslikIstekleriKabul: [], kullanilanKodlar: [] }
+    };
+    let currentUser = "";
+    let ziplamaSayisi = 0, odulAlindiMi = false, doubleJumpActive = false, doubleJumpEndTime = 0;
+    let pendingResetUser = null;
+
+    function verileriYukle() {
+        let kayitli = localStorage.getItem("M2ARearn_Users_v13");
+        if (kayitli) {
+            users = JSON.parse(kayitli);
+            for(let u in users) {
+                if(users[u].blockedUsers === undefined) users[u].blockedUsers = [];
+                if(users[u].arkadaslikIstekleri === undefined) users[u].arkadaslikIstekleri = [];
+                if(users[u].mesajlar === undefined) users[u].mesajlar = [];
+                if(users[u].videoMission === undefined) users[u].videoMission = false;
+                if(users[u].gorevler === undefined) users[u].gorevler = { gorev1: false };
+                if(users[u].arkadaslikIstekleriKabul === undefined) users[u].arkadaslikIstekleriKabul = [];
+                if(users[u].email === undefined) users[u].email = "";
+                if(users[u].kullanilanKodlar === undefined) users[u].kullanilanKodlar = [];
+            }
+        } else {
+            localStorage.setItem("M2ARearn_Users_v13", JSON.stringify(users));
+        }
+    }
+    function verileriKaydet() { localStorage.setItem("M2ARearn_Users_v13", JSON.stringify(users)); }
+
+    // KOD SİSTEMİ
+    function kodPanelGoster() {
+        document.getElementById("kodPanel").classList.remove("hidden");
+        document.getElementById("kodMsg").innerHTML = "";
+        document.getElementById("kodGirisi").value = "";
+    }
+    function kodPanelKapat() { document.getElementById("kodPanel").classList.add("hidden"); }
+    
+    function koduKullan() {
+        let kod = document.getElementById("kodGirisi").value.trim().toLowerCase();
+        if(kod === "earnrbx") {
+            let kullanilanlar = users[currentUser].kullanilanKodlar || [];
+            if(kullanilanlar.includes("earnrbx")) {
+                document.getElementById("kodMsg").innerHTML = "❌ Bu kodu zaten kullandınız!";
+                return;
+            }
+            users[currentUser].coin += 15;
+            users[currentUser].kullanilanKodlar.push("earnrbx");
+            verileriKaydet();
+            document.getElementById("coinAmount").innerText = users[currentUser].coin;
+            document.getElementById("kodMsg").innerHTML = "✅ Tebrikler! 15 Coin kazandınız!";
+            setTimeout(() => kodPanelKapat(), 1500);
+        } else {
+            document.getElementById("kodMsg").innerHTML = "❌ Geçersiz kod! Kanalımızdan kodu alabilirsiniz.";
+        }
+    }
+
+    function rainbowGuncelle() {
+        let span = document.getElementById("displayUser");
+        if(users[currentUser]?.rainbow && span) span.classList.add("rainbow-text");
+        else if(span) span.classList.remove("rainbow-text");
+    }
+    function profilResmiGuncelle() { 
+        let el = document.getElementById("profilResmi"); 
+        if(el) el.innerHTML = users[currentUser]?.profilePic || "⭐"; 
+    }
+
+    // Şifre Sıfırlama
+    function sifreSifirlamaPanelGoster() {
+        document.getElementById("loginPanel").classList.add("hidden");
+        document.getElementById("sifreSifirlamaPanel").classList.remove("hidden");
+        document.getElementById("resetMsg").innerHTML = "";
+    }
+    function sifreSifirlamaPanelKapat() {
+        document.getElementById("sifreSifirlamaPanel").classList.add("hidden");
+        document.getElementById("loginPanel").classList.remove("hidden");
+        document.getElementById("resetUsername").value = "";
+        document.getElementById("resetEmail").value = "";
+    }
+    function sifreSifirlamaKontrol() {
+        let username = document.getElementById("resetUsername").value.trim();
+        let email = document.getElementById("resetEmail").value.trim();
+        if(!username || !email) { document.getElementById("resetMsg").innerHTML = "❌ Kullanıcı adı ve e-posta giriniz!"; return; }
+        if(!users[username]) { document.getElementById("resetMsg").innerHTML = "❌ Bu kullanıcı adı bulunamadı!"; return; }
+        if(users[username].email !== email) { document.getElementById("resetMsg").innerHTML = "❌ E-posta adresi bu kullanıcıya ait değil!"; return; }
+        if(users[username].isAdmin) { document.getElementById("resetMsg").innerHTML = "❌ Admin şifresi buradan sıfırlanamaz!"; return; }
+        pendingResetUser = username;
+        document.getElementById("sifreSifirlamaPanel").classList.add("hidden");
+        document.getElementById("yeniSifrePanel").classList.remove("hidden");
+        document.getElementById("resetUserDisplay").innerHTML = `👤 ${username} için yeni şifre belirleyin`;
+        document.getElementById("newPwMsg").innerHTML = "";
+    }
+    function sifreYenile() {
+        if(!pendingResetUser) { yeniSifrePanelKapat(); return; }
+        let yeniSifre1 = document.getElementById("newPassword1").value;
+        let yeniSifre2 = document.getElementById("newPassword2").value;
+        if(yeniSifre1.length < 3) { document.getElementById("newPwMsg").innerHTML = "❌ Şifre en az 3 karakter olmalı!"; return; }
+        if(yeniSifre1 !== yeniSifre2) { document.getElementById("newPwMsg").innerHTML = "❌ Şifreler uyuşmuyor!"; return; }
+        users[pendingResetUser].password = yeniSifre1;
+        verileriKaydet();
+        document.getElementById("newPwMsg").innerHTML = "✅ Şifre başarıyla değiştirildi! Yönlendiriliyorsunuz...";
+        setTimeout(() => { yeniSifrePanelKapat(); document.getElementById("loginMsg").innerHTML = "✅ Şifreniz değiştirildi! Yeni şifrenizle giriş yapabilirsiniz."; pendingResetUser = null; }, 2000);
+    }
+    function yeniSifrePanelKapat() {
+        document.getElementById("yeniSifrePanel").classList.add("hidden");
+        document.getElementById("loginPanel").classList.remove("hidden");
+        pendingResetUser = null;
+    }
+
+    // Ayarlar
+    function ayarlarPanelGoster() { document.getElementById("ayarlarPanel").classList.remove("hidden"); document.getElementById("emailInput").value = users[currentUser]?.email || ""; document.getElementById("ayarMsg").innerHTML = ""; }
+    function ayarlarPanelKapat() { document.getElementById("ayarlarPanel").classList.add("hidden"); }
+    function emailGuncelle() { let yeniEmail = document.getElementById("emailInput").value.trim(); users[currentUser].email = yeniEmail; verileriKaydet(); document.getElementById("ayarMsg").innerHTML = "✅ E-posta başarıyla güncellendi!"; setTimeout(() => document.getElementById("ayarMsg").innerHTML = "", 3000); }
+    function sifreDegistir() { let eski = document.getElementById("oldPassword").value, yeni = document.getElementById("newPassword").value, tekrar = document.getElementById("confirmPassword").value; if(users[currentUser].password !== eski) { document.getElementById("ayarMsg").innerHTML = "❌ Eski şifre hatalı!"; return; } if(yeni.length < 3) { document.getElementById("ayarMsg").innerHTML = "❌ Yeni şifre en az 3 karakter olmalı!"; return; } if(yeni !== tekrar) { document.getElementById("ayarMsg").innerHTML = "❌ Yeni şifreler uyuşmuyor!"; return; } users[currentUser].password = yeni; verileriKaydet(); document.getElementById("ayarMsg").innerHTML = "✅ Şifre başarıyla değiştirildi!"; document.getElementById("oldPassword").value = ""; document.getElementById("newPassword").value = ""; document.getElementById("confirmPassword").value = ""; setTimeout(() => document.getElementById("ayarMsg").innerHTML = "", 3000); }
+
+    function girisYap() {
+        let user = document.getElementById("loginUsername").value.trim();
+        let pass = document.getElementById("loginPassword").value.trim();
+        if(!users[user]) { document.getElementById("loginMsg").innerText = "❌ Hesap yok!"; return; }
+        if(users[user].banned) { document.getElementById("loginMsg").innerText = "⛔ Banlı!"; return; }
+        if(users[user].password !== pass) { document.getElementById("loginMsg").innerText = "❌ Şifre hatalı!"; return; }
+        currentUser = user;
+        if(users[currentUser].isAdmin) {
+            document.getElementById("adminCoin").innerText = users[currentUser].coin;
+            adminListeGoster(); adminVideoSelectDoldur(); adminMesajlariYenile();
+            document.getElementById("loginPanel").classList.add("hidden");
+            document.getElementById("adminPanel").classList.remove("hidden");
+        } else {
+            document.getElementById("displayUser").innerText = currentUser;
+            document.getElementById("coinAmount").innerText = users[currentUser].coin;
+            rainbowGuncelle(); profilResmiGuncelle();
+            document.getElementById("loginPanel").classList.add("hidden");
+            document.getElementById("userPanel").classList.remove("hidden");
+            oyunuKapat(); mesajPanelKapat(); gorevPanelKapat(); ayarlarPanelKapat(); kodPanelKapat();
+            gorevDurumGuncelle();
+        }
+        document.getElementById("loginMsg").innerText = "";
+    }
+    
+    function gorevDurumGuncelle() { if(!users[currentUser]) return; let gorev1Tamam = users[currentUser].gorevler?.gorev1 || false; let btn = document.getElementById("gorev1Btn"); let durumDiv = document.getElementById("gorev1Durum"); if(gorev1Tamam) { if(btn) btn.disabled = true; if(durumDiv) durumDiv.innerHTML = "✅ Tamamlandı! +25 Coin"; } else { if(btn) btn.disabled = false; if(durumDiv) durumDiv.innerHTML = "⭐ 1 kişi seni arkadaş eklesin (istek kabul et)"; } }
+    function gorevOdulAl(gorevId) { if(gorevId === 1) { if(users[currentUser].gorevler?.gorev1) { alert("Bu görevi zaten tamamladın!"); return; } let kabulEdilenler = users[currentUser].arkadaslikIstekleriKabul || []; if(kabulEdilenler.length >= 1) { users[currentUser].coin += 25; users[currentUser].gorevler.gorev1 = true; verileriKaydet(); document.getElementById("coinAmount").innerText = users[currentUser].coin; alert("✅ Tebrikler! 1 arkadaş edindin ve 25 Coin kazandın!"); gorevDurumGuncelle(); } else { alert("❌ Henüz 1 kişi seni arkadaş eklemedi! Arkadaşlık isteklerini kabul etmeyi unutma."); } } }
+    function gorevPanelGoster() { document.getElementById("gorevPanel").classList.remove("hidden"); gorevDurumGuncelle(); }
+    function gorevPanelKapat() { document.getElementById("gorevPanel").classList.add("hidden"); }
+    
+    function kayitOl() { let user = document.getElementById("loginUsername").value.trim(); let pass = document.getElementById("loginPassword").value.trim(); if(!user || !pass) { document.getElementById("loginMsg").innerText = "❌ Boş bırakma!"; return; } if(users[user]) { document.getElementById("loginMsg").innerText = "❌ Kullanıcı adı alınmış!"; return; } users[user] = { password: pass, coin: 15, isAdmin: false, banned: false, rainbow: false, profilePic: "⭐", videoMission: false, blockedUsers: [], arkadaslikIstekleri: [], mesajlar: [], gorevler: { gorev1: false }, arkadaslikIstekleriKabul: [], email: "", kullanilanKodlar: [] }; verileriKaydet(); document.getElementById("loginMsg").innerHTML = "✅ Kayıt başarılı! +15 Coin. Şimdi giriş yapabilirsiniz."; }
+    
+    function gökkuşagiAl() { if(users[currentUser].coin >= 45) { users[currentUser].coin -= 45; users[currentUser].rainbow = true; verileriKaydet(); document.getElementById("coinAmount").innerText = users[currentUser].coin; rainbowGuncelle(); document.getElementById("shopMsg").innerHTML = "🌈 Nick gökkuşağı!"; } else { document.getElementById("shopMsg").innerHTML = "❌ 45 coin gerekli!"; } }
+    function profilResmiAl(yeniResim) { if(users[currentUser].coin >= 75) { users[currentUser].coin -= 75; users[currentUser].profilePic = yeniResim; verileriKaydet(); document.getElementById("coinAmount").innerText = users[currentUser].coin; profilResmiGuncelle(); document.getElementById("profilMsg").innerHTML = "✅ Resim değişti!"; setTimeout(()=>profilPanelKapat(), 800); } else { document.getElementById("profilMsg").innerHTML = "❌ 75 coin gerekli!"; } }
+    function robuxKazanGorevGoster() { document.getElementById("robuxModal").classList.toggle("hidden"); if(users[currentUser].videoMission !== true) users[currentUser].videoMission = "beklemede"; verileriKaydet(); }
+    function robuxModalKapat() { document.getElementById("robuxModal").classList.add("hidden"); }
+    
+    function coinKazanOyunuGoster() { document.getElementById("oyunAlani").classList.remove("hidden"); ziplamaSayisi = 0; odulAlindiMi = false; document.getElementById("ziplamaSayisi").innerText = "0"; if(Date.now() < doubleJumpEndTime) { doubleJumpActive = true; document.getElementById("doubleModeInfo").classList.remove("hidden"); } else { doubleJumpActive = false; document.getElementById("doubleModeInfo").classList.add("hidden"); } }
+    function zipla() { if(odulAlindiMi) { document.getElementById("oyunMesaji").innerHTML = "Ödülü aldın!"; return; } let karakter = document.getElementById("karakter"); karakter.classList.add("jump"); setTimeout(()=>karakter.classList.remove("jump"), 180); let eklenecek = doubleJumpActive ? 2 : 1; ziplamaSayisi += eklenecek; document.getElementById("ziplamaSayisi").innerText = ziplamaSayisi; if(ziplamaSayisi >= 50) document.getElementById("oyunMesaji").innerHTML = "🏆 50 zıplama! +40 Coin"; else if(ziplamaSayisi >= 20) document.getElementById("oyunMesaji").innerHTML = "🎉 20 zıplama! +15 Coin"; else if(ziplamaSayisi >= 15) document.getElementById("oyunMesaji").innerHTML = "🎈 15 zıplama! +5 Coin"; }
+    function odulAl() { if(odulAlindiMi) { document.getElementById("oyunMesaji").innerHTML = "❌ Zaten aldın!"; return; } if(ziplamaSayisi >= 50) { users[currentUser].coin += 40; odulAlindiMi=true; } else if(ziplamaSayisi >= 20) { users[currentUser].coin += 15; odulAlindiMi=true; } else if(ziplamaSayisi >= 15) { users[currentUser].coin += 5; odulAlindiMi=true; } else { document.getElementById("oyunMesaji").innerHTML = `⚠️ ${15-ziplamaSayisi} zıplama daha!`; return; } verileriKaydet(); document.getElementById("coinAmount").innerText = users[currentUser].coin; document.getElementById("oyunMesaji").innerHTML = "✨ Ödül alındı! ✨"; }
+    function oyunuKapat() { document.getElementById("oyunAlani").classList.add("hidden"); }
+    
+    function mesajPanelGoster() { document.getElementById("mesajPanel").classList.remove("hidden"); mesajlariGoster(); istekleriGoster(); }
+    function mesajPanelKapat() { document.getElementById("mesajPanel").classList.add("hidden"); }
+    function mesajGonder() { let hedef = document.getElementById("hedefKullanici").value.trim(); let icerik = document.getElementById("mesajIcerik").value.trim(); if(!hedef || !icerik) { alert("Hedef ve mesaj girin!"); return; } if(!users[hedef]) { alert("Kullanıcı bulunamadı!"); return; } if(users[hedef].banned) { alert("Bu kullanıcı banlı!"); return; } let yeniMesaj = { from: currentUser, to: hedef, content: icerik, time: new Date().toLocaleTimeString() }; users[hedef].mesajlar.push(yeniMesaj); users[currentUser].mesajlar.push(yeniMesaj); verileriKaydet(); document.getElementById("mesajIcerik").value = ""; mesajlariGoster(); if(hedef === "M2A_YTB") adminMesajlariYenile(); alert("Mesaj gönderildi!"); }
+    function arkadaslikIste() { let hedef = document.getElementById("hedefKullanici").value.trim(); if(!hedef || hedef === currentUser) { alert("Geçerli bir kullanıcı adı yaz!"); return; } if(!users[hedef]) { alert("Kullanıcı yok!"); return; } if(users[hedef].blockedUsers.includes(currentUser)) { alert("Bu kişi sizi engellemiş!"); return; } let istekler = users[hedef].arkadaslikIstekleri || []; if(istekler.includes(currentUser)) { alert("Zaten istek gönderdin!"); return; } istekler.push(currentUser); users[hedef].arkadaslikIstekleri = istekler; verileriKaydet(); alert("Arkadaşlık isteği gönderildi."); istekleriGoster(); }
+    function istekKabul(istekSahibi) { let istekler = users[currentUser].arkadaslikIstekleri || []; users[currentUser].arkadaslikIstekleri = istekler.filter(i => i !== istekSahibi); if(!users[currentUser].arkadaslikIstekleriKabul) users[currentUser].arkadaslikIstekleriKabul = []; if(!users[currentUser].arkadaslikIstekleriKabul.includes(istekSahibi)) { users[currentUser].arkadaslikIstekleriKabul.push(istekSahibi); } verileriKaydet(); alert(`${istekSahibi} ile arkadaş oldunuz!`); istekleriGoster(); gorevDurumGuncelle(); }
+    function istekRed(istekSahibi) { let istekler = users[currentUser].arkadaslikIstekleri || []; users[currentUser].arkadaslikIstekleri = istekler.filter(i => i !== istekSahibi); verileriKaydet(); istekleriGoster(); }
+    function blokla(kullaniciAdi) { if(users[currentUser].blockedUsers.includes(kullaniciAdi)) { users[currentUser].blockedUsers = users[currentUser].blockedUsers.filter(b => b !== kullaniciAdi); alert(`${kullaniciAdi} engeli kaldırıldı.`); } else { users[currentUser].blockedUsers.push(kullaniciAdi); alert(`${kullaniciAdi} engellendi.`); } verileriKaydet(); mesajlariGoster(); }
+    function mesajlariGoster() { let mesajDiv = document.getElementById("mesajListesi"); mesajDiv.innerHTML = ""; let mesajlar = users[currentUser]?.mesajlar || []; let bloklu = users[currentUser].blockedUsers || []; let filtered = mesajlar.filter(m => !bloklu.includes(m.from) && !bloklu.includes(m.to)); filtered.slice().reverse().slice(0, 20).forEach(m => { let div = document.createElement("div"); div.className = "mesaj-item"; div.innerHTML = `<b>${m.from}</b> ➜ ${m.to}: ${m.content} <span style="font-size:10px;">(${m.time})</span>`; mesajDiv.appendChild(div); }); if(filtered.length===0) mesajDiv.innerHTML = "<i>Henüz mesaj yok.</i>"; }
+    function istekleriGoster() { let istekDiv = document.getElementById("istekListesi"); let istekler = users[currentUser]?.arkadaslikIstekleri || []; if(istekler.length === 0) { istekDiv.innerHTML = "<i>İstek yok.</i>"; return; } istekDiv.innerHTML = ""; istekler.forEach(istek => { let div = document.createElement("div"); div.className = "istek-item"; div.innerHTML = `<span>📨 ${istek}</span> <div><button onclick="istekKabul('${istek}')" style="width:auto; background:#2ecc71;">Kabul</button> <button onclick="istekRed('${istek}')" style="width:auto; background:#e74c3c;">Red</button> <button onclick="blokla('${istek}')" style="width:auto;">🚫 Engelle</button></div>`; istekDiv.appendChild(div); }); }
+    function adminMesajlariYenile() { if(!users["M2A_YTB"]) return; let mesajlar = users["M2A_YTB"].mesajlar || []; let gelen = mesajlar.filter(m => m.to === "M2A_YTB"); let container = document.getElementById("adminGelenMesajlar"); if(!container) return; container.innerHTML = ""; if(gelen.length === 0) { container.innerHTML = "<i>Henüz admin'e mesaj yok.</i>"; return; } gelen.slice().reverse().forEach(m => { let div = document.createElement("div"); div.className = "mesaj-item"; div.innerHTML = `<b>✉️ ${m.from}</b>: ${m.content} <span style="font-size:10px;">(${m.time})</span>`; container.appendChild(div); }); }
+    function liderlikGoster() { let sirali = Object.keys(users).filter(u => !users[u].isAdmin).map(u => ({ isim: u, coin: users[u].coin })); sirali.sort((a,b)=>b.coin - a.coin); let html = ""; sirali.forEach((k,i)=>{ html += `<div class="liderlik-item">${i+1}. ${k.isim}  🪙 ${k.coin}</div>`; }); document.getElementById("liderlikListesi").innerHTML = html || "Oyuncu yok"; document.getElementById("liderlikAlani").classList.remove("hidden"); }
+    function liderlikKapat() { document.getElementById("liderlikAlani").classList.add("hidden"); }
+    function profilPanelAc() { document.getElementById("profilPanel").classList.remove("hidden"); }
+    function profilPanelKapat() { document.getElementById("profilPanel").classList.add("hidden"); }
+    function adminListeGoster() { let liste = ""; for(let k in users) { let durum = users[k].banned ? "🔴 Banlı" : "🟢 Aktif"; let btn = users[k].isAdmin ? "" : `<button onclick="hesapKapat('${k}')" style="background:#c0392b;">${users[k].banned ? "Aç" : "Banla"}</button>`; liste += `<div class="user-item"><span>👤 ${k} (${durum}) - 🪙 ${users[k].coin}</span>${btn}</div>`; } document.getElementById("userList").innerHTML = liste; }
+    function adminVideoSelectDoldur() { let select = document.getElementById("videoWinnerSelect"); let opt = `<option value="">-- Başvuru yapan seç --</option>`; for(let k in users) if(!users[k].isAdmin && !users[k].banned && users[k].videoMission === "beklemede") opt += `<option value="${k}">${k}</option>`; select.innerHTML = opt; }
+    function odulVerVideoYarisma(goruntu) { let secilen = document.getElementById("videoWinnerSelect").value; if(!secilen) { document.getElementById("videoMsg").innerHTML = "❌ Kullanıcı seç!"; return; } if(users[secilen].videoMission !== "beklemede") { document.getElementById("videoMsg").innerHTML = "⚠️ Başvuru yok!"; return; } users[secilen].coin += 250; users[secilen].videoMission = true; verileriKaydet(); document.getElementById("videoMsg").innerHTML = `✅ ${secilen} +250 Coin & ${goruntu===500?85:100} Robux ödülü verildi.`; adminListeGoster(); adminVideoSelectDoldur(); }
+    function hesapKapat(k) { if(k!=="M2A_YTB") { users[k].banned = !users[k].banned; verileriKaydet(); adminListeGoster(); } }
+    function adminCoinEkle() { let hedef = document.getElementById("targetUser").value.trim(); let miktar = parseInt(document.getElementById("coinAmountInput").value); if(!users[hedef]) { document.getElementById("adminMsg").innerHTML = "❌ Yok!"; return; } users[hedef].coin += miktar; if(users[hedef].coin<0) users[hedef].coin=0; verileriKaydet(); document.getElementById("adminMsg").innerHTML = `✅ ${hedef} yeni coin: ${users[hedef].coin}`; adminListeGoster(); if(hedef==="M2A_YTB") document.getElementById("adminCoin").innerText = users["M2A_YTB"].coin; }
+    function cikisYap() { currentUser = ""; document.getElementById("loginPanel").classList.remove("hidden"); document.getElementById("userPanel").classList.add("hidden"); document.getElementById("adminPanel").classList.add("hidden"); document.getElementById("loginUsername").value = ""; document.getElementById("loginPassword").value = ""; oyunuKapat(); mesajPanelKapat(); liderlikKapat(); gorevPanelKapat(); ayarlarPanelKapat(); kodPanelKapat(); sifreSifirlamaPanelKapat(); yeniSifrePanelKapat(); }
+    
+    verileriYukle();
+    setTimeout(() => { let intro = document.getElementById("introScreen"); if(intro) intro.style.display = "none"; }, 3000);
+</script>
+</body>
+</html>
